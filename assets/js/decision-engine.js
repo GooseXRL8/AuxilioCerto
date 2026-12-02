@@ -37,7 +37,7 @@
     if (a.cause === 'accident' || a.cause === 'work' || a.exemptCondition === 'yes') {
       carencia = { level:'possible', title:'Pode existir dispensa de carência', detail:'Acidentes de qualquer natureza, doenças profissionais ou do trabalho e condições previstas em lista oficial podem dispensar a carência. A qualidade de segurado e a incapacidade continuam sendo avaliadas.' };
     } else if (a.months === '12+') {
-      carencia = { level:'possible', title:'A carência pode estar cumprida', detail:'Você informou 12 ou mais contribuições. É necessário conferir se são válidas, se atendem às regras aplicáveis e se há qualidade de segurado.' };
+      carencia = { level:'possible', title:'A carência pode estar cumprida', detail:'Você informou 12 ou mais contribuições. Confira se são válidas, se atendem às regras aplicáveis e se há qualidade de segurado.' };
     } else if (a.months === '0' || a.contributionStatus === 'no') {
       carencia = { level:'attention', title:'A carência pode não estar cumprida', detail:'A regra geral exige 12 contribuições mensais, ressalvadas as hipóteses legais de dispensa. Procure orientação sobre sua situação previdenciária.' };
     } else {
