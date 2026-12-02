@@ -51,7 +51,8 @@
   $('#next').addEventListener('click',()=>{
     if(!currentStepValid()) return;
     if(step<2){step++;showStep();return;}
-    const answers = Object.fromEntries(new FormData(form).entries());
+    const answerIds = ['category','contributionStatus','months','lastPayment','longRecord','unemploymentProof','duration','cause','exemptCondition','preexisting'];
+    const answers = Object.fromEntries(answerIds.map(id => [id, $('#' + id).value]));
     const guidance = window.AuxilioCertoEngine.evaluate(answers);
     renderResult(guidance);
   });
