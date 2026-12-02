@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f6b50">
+<meta name="description" content="Orientação previdenciária acessível para trabalhadores autônomos e informais.">
+<title>AuxílioCerto | Guia previdenciário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#inicio"><span class="mark">+</span><span><b>AuxílioCerto</b><small>GUIA PREVIDENCIÁRIO</small></span></a>
+<p class="nav-label">MENU PRINCIPAL</p>
+<nav>
+<button class="nav active" data-view="inicio">⌂ <span>Visão geral</span></button>
+<button class="nav" data-view="simulador">◎ <span>Simulador</span></button>
+<button class="nav" data-view="documentos">▤ <span>Meus documentos</span></button>
+<button class="nav" data-view="requerimento">↗ <span>Como solicitar</span></button>
+<button class="nav" data-view="direitos">◈ <span>Guia de direitos</span></button>
+</nav>
+<div class="help"><b>Precisa de ajuda?</b><p>O INSS atende pela Central 135.</p><a href="tel:135">Ligar para 135 ↗</a></div>
+<small class="side-foot">Projeto acadêmico · MVP 0.2</small>
+</aside>
+<main>
+<header class="topbar"><button id="menu" class="menu" aria-label="Abrir menu">☰</button><div class="crumb">AuxílioCerto <span>/</span> <b id="crumb">Visão geral</b></div><span class="privacy">● Seus dados ficam neste dispositivo</span></header>
+<section class="view active" id="inicio">
+<div class="hero"><div><div class="eyebrow">INFORMAÇÃO QUE ACOLHE</div><h1>Se cuidar também é<br><em>conhecer seus direitos.</em></h1><p>Entenda os caminhos para buscar proteção previdenciária durante um período de incapacidade para o trabalho.</p><button class="primary" data-go="simulador">Começar minha orientação <b>→</b></button></div><div class="hero-art"><div class="hero-orb"></div><div class="hero-note"><span>SEU PRÓXIMO PASSO</span><strong>✓</strong><b>Informação clara.<br>Decisões conscientes.</b><small>Um passo de cada vez.</small></div></div></div>
+<div class="section-title"><div><div class="eyebrow">SUA JORNADA</div><h2>Por onde começar?</h2><p>Você não precisa resolver tudo de uma vez.</p></div></div>
+<div class="tiles">
+<button class="tile" data-go="simulador"><i>01</i><span>◎</span><b>Entenda sua situação</b><small>Responda perguntas simples e receba uma orientação inicial.</small><strong>Iniciar simulação →</strong></button>
+<button class="tile" data-go="documentos"><i>02</i><span>▤</span><b>Organize seus documentos</b><small>Confira o que reunir antes de iniciar o requerimento.</small><strong>Ver checklist →</strong></button>
+<button class="tile" data-go="requerimento"><i>03</i><span>↗</span><b>Saiba como solicitar</b><small>Veja como acessar o Meu INSS e acompanhar seu pedido.</small><strong>Ver passo a passo →</strong></button>
+</div>
+<div class="notice"><b>ⓘ</b><div><strong>Doença e incapacidade não são a mesma coisa.</strong><p>O benefício considera se a condição de saúde impede você de exercer sua atividade habitual. O diagnóstico, sozinho, não garante a concessão.</p></div><button class="link" data-go="direitos">Entenda melhor →</button></div>
+<div class="bottom"><article class="card"><div class="eyebrow">ACOMPANHE</div><h3>Seu preparo para o requerimento</h3><strong id="progressLabel">0 de 9 documentos</strong><div class="track"><span id="homeProgress"></span></div><p id="progressText">Marque os documentos que você já tem.</p><button class="secondary" data-go="documentos">Abrir checklist</button></article><article class="card accent"><div class="eyebrow">ATUALIZAÇÃO IMPORTANTE</div><h3>Teve o Atestmed negado?</h3><p>Confira a comunicação oficial do INSS e as orientações sobre segunda análise e recurso administrativo.</p><button class="link" data-go="requerimento">Ver orientações →</button></article></div>
+</section>
+<section class="view" id="simulador">
+<div class="intro"><div class="eyebrow">SIMULADOR DE ORIENTAÇÃO</div><h1>Vamos entender sua situação.</h1><p>Responda com o que você sabe. Quando não tiver certeza, escolha “Não sei”.</p></div>
+<div class="sim-wrap"><aside class="sim-aside"><div class="big-icon">◎</div><b>Uma orientação inicial, sem julgamentos.</b><p>Não pedimos CPF, senha Gov.br, diagnóstico detalhado ou exames.</p><ol><li class="current">Sua atividade</li><li>Contribuições</li><li>Incapacidade</li><li>Resultado</li></ol></aside>
+<div class="sim-card"><div class="sim-head"><span class="pill" id="stepName">ETAPA 1 DE 3</span><span id="stepNumber">1/3</span></div><div class="track"><span id="simProgress" style="width:33%"></span></div>
+<form id="simForm">
+<div class="step active" data-step="0">
+<h2>Sobre seu trabalho</h2><p>Primeiro, vamos entender sua relação com a Previdência.</p>
+<label for="category">Como você trabalha ou trabalhava?</label><select id="category" required><option value="">Selecione</option><option value="individual">Autônomo / por conta própria</option><option value="mei">Microempreendedor individual (MEI)</option><option value="informal">Trabalhador informal, sem registro</option><option value="employee">Empregado com carteira assinada</option><option value="special">Trabalhador rural / segurado especial</option><option value="facultative">Contribuinte facultativo</option><option value="unemployed">Desempregado</option></select>
+<label for="contributionStatus">Você já contribuiu para o INSS ou teve vínculo registrado?</label><select id="contributionStatus" required><option value="">Selecione</option><option value="yes">Sim</option><option value="no">Não</option><option value="unsure">Não sei</option></select>
+</div>
+<div class="step" data-step="1">
+<h2>Seu histórico de contribuição</h2><p>Não precisa saber os números exatos para continuar.</p>
+<label for="months">Quantas contribuições mensais você possui?</label><select id="months" required><option value="">Selecione</option><option value="0">Nenhuma</option><option value="1-5">De 1 a 5</option><option value="6-11">De 6 a 11</option><option value="12+">12 ou mais</option><option value="unsure">Não sei</option></select>
+<label for="lastPayment">Quando foi sua última contribuição ou vínculo?</label><select id="lastPayment" required><option value="">Selecione</option><option value="current">Ainda contribuo / trabalho com vínculo</option><option value="0-6">Há até 6 meses</option><option value="7-12">Entre 7 e 12 meses</option><option value="13-24">Entre 13 e 24 meses</option><option value="25+">Há mais de 24 meses</option><option value="unknown">Não sei</option></select>
+<label for="longRecord">Você já teve mais de 120 contribuições sem perder a qualidade de segurado?</label><select id="longRecord" required><option value="">Selecione</option><option value="yes">Sim</option><option value="no">Não</option><option value="unsure">Não sei</option></select>
+<label for="unemploymentProof">Você possui registro ou comprovante de desemprego involuntário?</label><select id="unemploymentProof" required><option value="">Selecione</option><option value="yes">Sim</option><option value="no">Não</option><option value="unsure">Não sei</option></select>
+</div>
+<div class="step" data-step="2">
+<h2>Sobre a incapacidade</h2><p>Não informe seu diagnóstico. Queremos entender o impacto no trabalho.</p>
+<label for="duration">Por quanto tempo ficará impedido de trabalhar?</label><select id="duration" required><option value="">Selecione</option><option value="under15">Até 15 dias</option><option value="over15">Mais de 15 dias consecutivos</option><option value="unknown">Não sei</option></select>
+<label for="cause">A incapacidade começou por acidente ou está relacionada ao trabalho?</label><select id="cause" required><option value="">Selecione</option><option value="common">Não / doença comum</option><option value="accident">Acidente de qualquer natureza</option><option value="work">Doença ou acidente relacionado ao trabalho</option><option value="unsure">Não sei</option></select>
+<label for="exemptCondition">Um profissional informou que sua condição está na lista legal de dispensa de carência?</label><select id="exemptCondition" required><option value="">Selecione</option><option value="yes">Sim</option><option value="no">Não</option><option value="unsure">Não sei</option></select>
+<label for="preexisting">A doença existia antes de você começar a contribuir?</label><select id="preexisting" required><option value="">Selecione</option><option value="no">Não</option><option value="yes">Sim</option><option value="worsened">Sim, mas houve agravamento depois</option><option value="unsure">Não sei</option></select>
+</div>
+<div class="actions"><button type="button" class="secondary" id="back" disabled>Voltar</button><button type="button" class="primary" id="next">Continuar →</button></div>
+</form><div id="result" class="result hidden" aria-live="polite"></div>
+</div></div>
+</section>
+<section class="view" id="documentos">
+<div class="intro"><div class="eyebrow">ORGANIZAÇÃO</div><h1>Meus documentos.</h1><p>Marque o que você já separou. Seu progresso fica salvo apenas neste navegador.</p></div>
+<div class="card checklist-card"><div class="check-head"><div><h2>Checklist do requerimento</h2><p>Itens gerais. A lista pode variar conforme o caso e as regras do serviço.</p></div><strong id="checkCount">0/9</strong></div><div class="track"><span id="docProgress"></span></div>
+<div class="check-list">
+<label><input type="checkbox" data-doc="id"><span><b>Documento de identificação com foto</b><small>RG, CIN ou CNH.</small></span></label>
+<label><input type="checkbox" data-doc="cpf"><span><b>CPF</b><small>Confira se os dados cadastrais estão corretos.</small></span></label>
+<label><input type="checkbox" data-doc="cnis"><span><b>CNIS / histórico de contribuições</b><small>Consulte vínculos e contribuições no Meu INSS.</small></span></label>
+<label><input type="checkbox" data-doc="report"><span><b>Atestado ou relatório médico</b><small>Legível, sem rasuras e com identificação do profissional.</small></span></label>
+<label><input type="checkbox" data-doc="date"><span><b>Data de emissão do documento médico</b><small>Confira a atualidade exigida pelo procedimento.</small></span></label>
+<label><input type="checkbox" data-doc="duration"><span><b>Período estimado de afastamento</b><small>Informação indicada pelo profissional de saúde.</small></span></label>
+<label><input type="checkbox" data-doc="clinical"><span><b>Descrição clínica ou CID, quando aplicável</b><small>Não informe o diagnóstico ao AuxílioCerto.</small></span></label>
+<label><input type="checkbox" data-doc="signature"><span><b>Assinatura e registro profissional</b><small>CRM, CRO ou RMS, conforme o profissional.</small></span></label>
+<label><input type="checkbox" data-doc="exams"><span><b>Exames e documentos complementares</b><small>Documentos que ajudem a demonstrar as limitações.</small></span></label>
+</div><button class="secondary" id="clearChecklist">Limpar marcações</button></div>
+<div class="notice"><b>ⓘ</b><div><strong>Não envie documentos pessoais para o AuxílioCerto.</strong><p>O protótipo não recebe arquivos. Anexe documentos somente nos canais oficiais do INSS.</p></div></div>
+</section>
+<section class="view" id="requerimento">
+<div class="intro"><div class="eyebrow">PRÓXIMOS PASSOS</div><h1>Como solicitar pelo INSS.</h1><p>O requerimento é feito pelos canais oficiais. O AuxílioCerto ajuda você a chegar mais preparado.</p></div>
+<div class="request-grid"><article class="card"><h2>Do preparo ao acompanhamento</h2><ol class="timeline"><li><b>Confira seu CNIS</b><p>Verifique seus vínculos e contribuições. Se houver divergências, procure orientação sobre como corrigir.</p></li><li><b>Organize a documentação médica</b><p>Separe atestado, laudo ou relatório legível e exames complementares, quando houver.</p></li><li><b>Acesse o Meu INSS</b><p>Entre com sua própria conta Gov.br. Procure o serviço de Benefício por Incapacidade.</p></li><li><b>Envie as informações solicitadas</b><p>O INSS poderá analisar documentos pelo Atestmed ou indicar perícia presencial.</p></li><li><b>Acompanhe o resultado</b><p>Consulte “Consultar Pedidos” e leia a comunicação oficial, inclusive prazos em caso de negativa.</p></li></ol><a class="primary" href="https://meu.inss.gov.br/" target="_blank" rel="noopener noreferrer">Abrir Meu INSS ↗</a></article><aside class="card accent"><h2>Precisa de atendimento?</h2><p>A Central 135 é o canal telefônico oficial do INSS.</p><a href="tel:135" class="link">Ligar para 135 ↗</a><hr><h3>Se o Atestmed for negado</h3><p>Confira a comunicação oficial do processo. O INSS divulgou a possibilidade de segunda análise documental em até 10 dias, além do recurso administrativo. Os prazos devem ser verificados no seu caso concreto.</p><a class="link" href="https://www.gov.br/inss/pt-br/assuntos/noticias/segurados-terao-direito-a-segunda-analise-quando-o-beneficio-for-negado-por-atestmed" target="_blank" rel="noopener">Ler comunicado oficial ↗</a></aside></div>
+</section>
+<section class="view" id="direitos">
+<div class="intro"><div class="eyebrow">GUIA EM LINGUAGEM SIMPLES</div><h1>Conheça os pontos principais.</h1><p>Informações gerais para ajudar você a entender o benefício por incapacidade temporária.</p></div>
+<div class="rights-grid">
+<article class="card"><small>01</small><h3>Doença não é incapacidade</h3><p>É preciso demonstrar que a condição impede temporariamente o exercício do trabalho ou atividade habitual. O diagnóstico, sozinho, não garante o benefício.</p></article>
+<article class="card"><small>02</small><h3>Carência</h3><p>Em regra, são exigidas 12 contribuições mensais. Existem situações legais de dispensa, como acidentes e determinadas condições listadas oficialmente.</p></article>
+<article class="card"><small>03</small><h3>Qualidade de segurado</h3><p>Em determinadas situações, a proteção continua por algum tempo mesmo sem novas contribuições. O prazo varia conforme categoria e histórico.</p></article>
+<article class="card"><small>04</small><h3>Doença preexistente</h3><p>A doença anterior à filiação não gera direito automaticamente. A incapacidade por progressão ou agravamento posterior pode ser analisada.</p></article>
+</div>
+<article class="card disease-card"><div class="eyebrow">DISPENSA DE CARÊNCIA</div><h2>Condições previstas na lista oficial</h2><p>A lista foi atualizada em 2026. A presença da condição não garante o benefício. A qualidade de segurado e a incapacidade também precisam ser avaliadas.</p><ol id="diseaseList" class="diseases"></ol><small>Fonte: Portaria Interministerial MPS/MS nº 15, de 3 de julho de 2026. Consulte o texto oficial para confirmar enquadramento.</small></article>
+<article class="card"><h2>Fontes oficiais</h2><ul class="sources">
+<li><a href="https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria" target="_blank" rel="noopener">INSS · Auxílio por Incapacidade Temporária ↗</a></li>
+<li><a href="https://www.gov.br/inss/pt-br/saiba-mais/seus-direitos-e-deveres/qualidade-de-segurado" target="_blank" rel="noopener">INSS · Qualidade de segurado ↗</a></li>
+<li><a href="https://www.gov.br/pt-br/servicos/solicitar-beneficio-por-incapacidade-temporaria-auxilio-doenca" target="_blank" rel="noopener">Gov.br · Solicitar benefício ↗</a></li>
+<li><a href="https://www.gov.br/previdencia/pt-br/noticias/2026/agosto/gestacao-de-alto-risco-e-incluida-na-lista-de-doencas-que-garantem-beneficios-previdenciarios-sem-a-exigencia-de-carencia-minima" target="_blank" rel="noopener">Ministério da Previdência · Lista de condições ↗</a></li>
+</ul></article>
+</section>
+<footer><b>AuxílioCerto</b><span>Projeto acadêmico de João Vitor Pereira, Bernado Fontoura e Lorena.</span><small>Ferramenta educativa independente. Não é vinculada ao INSS nem substitui atendimento oficial, perícia ou orientação jurídica.</small></footer>
+</main></div>
+<script src="assets/js/decision-engine.js"></script><script src="assets/js/app.js"></script>
+</body></html>
