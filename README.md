@@ -38,6 +38,14 @@ Requer Node.js instalado. Na raiz do projeto, execute:
 node --test tests/engine.test.cjs
 ```
 
+São 29 testes automatizados (`tests/engine.test.cjs`, com `node:test`), cobrindo:
+
+- Os cenários principais do motor (dispensa de carência, período de graça do facultativo, doença preexistente, alertas e a lista de 18 condições).
+- **Valores de fronteira:** carência com `months = 6-11` (abaixo do limite de 12, regra C4) contra `months = 12+` (C2); `months = 0` (C3) contra acidente com `months = 1-5` (C1, dispensa mesmo abaixo de 12); incapacidade com `duration = under15` (I2, até 15 dias) contra `duration = over15` (I1, mais de 15 dias); período de graça em `lastPayment = 0-6` (Q3), `7-12` obrigatório (Q4) e facultativo (Q3), e `13-24` com mais de 120 contribuições (Q5), com desemprego comprovado (Q6) e sem nenhum dos dois (Q7).
+- **Trilhas de decisão:** cada orientação traz os campos `rule` (código da regra aplicada, ex. `Q3`, `C1`, `I2`) e `trace` (os valores de entrada que levaram àquela regra, ex. `lastPayment=7-12, category=facultative → Q3`), e os testes afirmam ambos.
+
+A tabela completa das regras (Q1–Q7, C1–C4, I1–I3), com condição de disparo e orientação resultante, está em [`docs/regras-previdenciarias.md`](docs/regras-previdenciarias.md).
+
 ## Privacidade e limites
 
 - O simulador não solicita CPF, senha Gov.br, diagnóstico detalhado ou upload de documentos.
